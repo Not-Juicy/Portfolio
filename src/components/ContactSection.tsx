@@ -11,7 +11,9 @@ const ContactSection = () => {
           Have a project in mind or just want to chat about design? I'd love to hear from you.
         </p>
         <a
-          href="mailto:hello@punreay.com"
+          href="https://t.me/HOUNPUNREAY"
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-block font-heading text-sm uppercase tracking-[0.15em] bg-primary text-primary-foreground px-8 py-4 rounded-sm hover:brightness-110 transition-all active:scale-[0.97] font-medium"
         >
           Say Hello →
@@ -22,14 +24,19 @@ const ContactSection = () => {
         <p className="text-sm text-muted-foreground">
           © 2026 Houn Punreay. All rights reserved.
         </p>
-        <div className="flex gap-6">
-          {["Behance", "Dribbble", "LinkedIn", "GitHub"].map((social) => (
+        <div className="flex flex-wrap gap-6">
+          {[
+            { name: "GitHub", url: "https://github.com/Not-Juicy" },
+            { name: "Telegram", url: "https://t.me/HOUNPUNREAY" }
+          ].map((social) => (
             <a
-              key={social}
-              href="#"
+              key={social.name}
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="text-xs uppercase tracking-[0.15em] text-muted-foreground hover:text-primary transition-colors font-heading"
             >
-              {social}
+              {social.name}
             </a>
           ))}
         </div>
