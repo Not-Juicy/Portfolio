@@ -1,70 +1,66 @@
-import React, { Suspense } from "react";
-
-const Spline = React.lazy(() => import("@splinetool/react-spline"));
-
 const HeroSection = () => {
   return (
-    <section className="relative min-h-screen flex items-end bg-hero-bg overflow-hidden">
-      {/* Spline 3D Background */}
-      <div className="absolute inset-0 z-0">
-        <Suspense fallback={<div className="w-full h-full bg-hero-bg" />}>
-          <Spline
-            scene="https://prod.spline.design/Slk6b8kz3LRlKiyk/scene.splinecode"
-            className="w-full h-full"
-          />
-        </Suspense>
-      </div>
+    <section className="relative min-h-screen flex items-center px-6 md:px-12 lg:px-20 pt-24 pb-20">
+      {/* Subtle gold radial glow */}
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full opacity-[0.04]" style={{ background: "radial-gradient(circle, hsl(43 60% 54%), transparent 70%)" }} />
 
-      {/* Dark overlay */}
-      <div className="absolute inset-0 z-[1] bg-hero-bg/40 pointer-events-none" />
-
-      {/* Content */}
-      <div className="relative z-10 pointer-events-none w-full max-w-[90%] sm:max-w-md lg:max-w-2xl px-6 md:px-10 pb-10 md:pb-10 pt-32">
-        <h1
-          className="text-[clamp(3rem,8vw,6rem)] font-bold leading-[1.05] tracking-[-0.05em] text-foreground mb-2 md:mb-4 uppercase opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.2s" }}
+      <div className="relative z-10 max-w-3xl">
+        <p
+          className="text-xs uppercase tracking-[0.3em] text-primary font-heading mb-6 opacity-0 animate-fade-up"
+          style={{ animationDelay: "0.1s" }}
         >
-          SENTINEL <span className="text-primary">AI</span>
+          Designer & Developer
+        </p>
+
+        <h1
+          className="text-[clamp(2.5rem,7vw,5.5rem)] font-heading font-bold leading-[1.02] tracking-[-0.03em] text-foreground mb-6 opacity-0 animate-fade-up"
+          style={{ animationDelay: "0.25s" }}
+        >
+          Houn<br />
+          <span className="text-gold-gradient">Punreay</span>
         </h1>
 
-        <h2
-          className="text-foreground/80 text-[clamp(1.125rem,2.5vw,1.875rem)] font-light mb-3 md:mb-6 opacity-0 animate-fade-up"
+        <p
+          className="text-muted-foreground text-lg md:text-xl font-light leading-relaxed max-w-lg mb-10 opacity-0 animate-fade-up"
           style={{ animationDelay: "0.4s" }}
         >
-          We implement security correctly.
-        </h2>
-
-        <p
-          className="text-muted-foreground text-[clamp(0.875rem,1.5vw,1.25rem)] font-light mb-4 md:mb-8 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.55s" }}
-        >
-          Enterprise security systems built in days. AI-powered surveillance deployed with zero-trust architecture. Smart access control set up for your entire facility. All of it done right, not just fast.
+          21-year-old IT creative crafting elegant digital experiences through web design, UI/UX, and graphic design.
         </p>
 
         <div
-          className="flex flex-wrap gap-3 font-bold opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.7s" }}
+          className="flex flex-wrap items-center gap-4 opacity-0 animate-fade-up"
+          style={{ animationDelay: "0.55s" }}
         >
           <a
-            href="#book"
-            className="pointer-events-auto bg-primary text-primary-foreground px-6 py-3 md:px-8 md:py-4 text-sm rounded-sm cursor-pointer hover:brightness-110 transition-all active:scale-[0.97]"
+            href="#work"
+            className="font-heading text-sm uppercase tracking-[0.15em] bg-primary text-primary-foreground px-7 py-3.5 rounded-sm hover:brightness-110 transition-all active:scale-[0.97] font-medium"
           >
-            Book a Call
+            View Work
           </a>
           <a
-            href="#work"
-            className="pointer-events-auto bg-foreground text-background px-6 py-3 md:px-8 md:py-4 text-sm rounded-sm cursor-pointer hover:brightness-90 transition-all active:scale-[0.97]"
+            href="#about"
+            className="font-heading text-sm uppercase tracking-[0.15em] border border-border text-foreground px-7 py-3.5 rounded-sm hover:border-primary/40 hover:text-primary transition-all active:scale-[0.97] font-medium"
           >
-            Our Work
+            About Me
           </a>
         </div>
 
-        <p
-          className="text-muted-foreground/60 text-xs font-light mt-4 md:mt-6 opacity-0 animate-fade-up"
-          style={{ animationDelay: "0.85s" }}
+        {/* Stats */}
+        <div
+          className="flex gap-10 mt-16 opacity-0 animate-fade-up"
+          style={{ animationDelay: "0.7s" }}
         >
-          Trusted security partner. Columbus, OH. 12 systems deployed.
-        </p>
+          {[
+            { value: "15+", label: "Projects" },
+            { value: "3+", label: "Years Experience" },
+            { value: "100%", label: "Passion" },
+          ].map((stat) => (
+            <div key={stat.label}>
+              <div className="text-2xl md:text-3xl font-heading font-bold text-gold-gradient">{stat.value}</div>
+              <div className="text-xs text-muted-foreground uppercase tracking-[0.15em] mt-1">{stat.label}</div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
