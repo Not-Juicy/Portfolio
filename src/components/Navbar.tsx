@@ -1,25 +1,28 @@
-import { Button } from "@/components/ui/button";
-
-const navLinks = ["Services", "About Us", "Projects", "Team", "Contacts"];
+const navLinks = ["Work", "About", "Contact"];
 
 const Navbar = () => {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 lg:px-16 py-5">
-      <span className="text-foreground text-xl font-semibold tracking-tight">SENTINEL</span>
-      <div className="hidden md:flex items-center gap-8">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 md:px-12 lg:px-20 py-5 bg-background/60 backdrop-blur-md border-b border-gold-subtle">
+      <a href="#" className="text-gold-gradient text-lg font-heading font-semibold tracking-tight">
+        HP.
+      </a>
+      <div className="hidden md:flex items-center gap-10">
         {navLinks.map((link) => (
           <a
             key={link}
-            href={`#${link.toLowerCase().replace(/\s+/g, "-")}`}
-            className="text-sm text-muted-foreground hover:text-foreground transition-colors uppercase tracking-widest"
+            href={`#${link.toLowerCase()}`}
+            className="text-xs text-muted-foreground hover:text-primary transition-colors uppercase tracking-[0.2em] font-heading"
           >
             {link}
           </a>
         ))}
       </div>
-      <Button variant="navCta" size="lg" className="hidden md:inline-flex rounded-lg uppercase text-xs tracking-widest px-6">
-        Get Quote
-      </Button>
+      <a
+        href="#contact"
+        className="text-xs uppercase tracking-[0.2em] font-heading text-primary-foreground bg-primary px-5 py-2.5 rounded-sm hover:brightness-110 transition-all active:scale-[0.97]"
+      >
+        Let's Talk
+      </a>
     </nav>
   );
 };
